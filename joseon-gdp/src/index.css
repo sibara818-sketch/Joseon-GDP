@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --background: 229 13% 6%;
+  --foreground: 210 5% 78%;
+  --border: 225 10% 15%;
+  --input: 225 10% 18%;
+  --ring: 43 65% 52%;
+  --card: 225 14% 10%;
+  --card-foreground: 210 5% 78%;
+  --primary: 43 65% 52%;
+  --primary-foreground: 229 13% 6%;
+  --muted: 225 14% 14%;
+  --muted-foreground: 210 5% 55%;
+  --app-font-sans: 'Inter', 'Malgun Gothic', sans-serif;
+  --app-font-serif: 'Gowun Batang', 'Malgun Gothic', Georgia, serif;
+  --radius: 0.4rem;
+}
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', 'Malgun Gothic', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: #0b0c10;
+    color: #c5c6c7;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: #d4af37;
+    font-family: 'Gowun Batang', 'Malgun Gothic', Georgia, serif;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Full-bleed background image + overlay */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  transition: background-image 0.8s ease;
+}
+
+/* Landing: 경복궁 야경 + lighter overlay + blur */
+.app-bg.bg-landing {
+  background-image: url('/bg-landing.jpg');
+}
+.app-bg.bg-landing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(5, 6, 12, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Dashboard: 산수화 + darker overlay + no blur */
+.app-bg.bg-dashboard {
+  background-image: url('/bg-dashboard.png');
+  background-position: center top;
+}
+.app-bg.bg-dashboard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(11, 12, 16, 0.82);
+}
+
+.app-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background-color: rgba(31, 40, 51, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Deeper glass for inner blocks */
+.glass-inner {
+  background-color: rgba(11, 12, 16, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* KaTeX */
+.katex-block {
+  display: flex;
+  justify-content: center;
+  margin: 0.75rem 0;
+}
+.katex { font-size: 1.05em; }
